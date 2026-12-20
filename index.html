@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<!-- 由 scripts/教具生成.py 从上两级的 index.html 生成，别手改，改老页面后重跑 -->
+<base href="k/"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教具 4 · 瓣膜：让血倒流试试</title>
+<link rel="stylesheet" href="课件.css">
+</head><body>
+<div id="app">
+  <header class="top">
+    <div class="title">虚拟解剖实验台 · 输送血液的泵——心脏<small>2024 人教版 七年级下册 第四章第三节 · 课本 116–123 页</small></div>
+    <nav class="tools">
+      <button id="clock" class="t" title="课堂计时，点一下暂停">课堂 00:00</button>
+      <button id="timer" class="t" title="活动倒计时，点一下开始或停止">活动 2:00</button>
+      <span id="record" class="clue">记录 0/5</span>
+      <button id="guideBtn">教师指引</button>
+      <button id="modeBtn" class="on">上课模式</button>
+      <button id="vertBtn" title="切换竖屏录制模式">竖屏</button>
+      <button id="fsBtn">全屏</button>
+    </nav>
+  </header>
+
+  <main class="body">
+    <section class="stage" id="stage">
+      <div class="q" id="q"></div>
+      <div class="hint" id="hint"></div>
+      <div class="pic" id="pic"></div>
+      <div class="todo" id="todo" hidden></div>
+      <div class="note" id="note"></div>
+      <button class="next" id="next"></button>
+    </section>
+    <aside class="side" id="side">
+      <div class="card"><div class="k">现在</div><div class="v phase" id="phase"></div></div>
+      <div class="card concl" id="concl"></div>
+      <div class="card guide" id="guide" hidden></div>
+    </aside>
+  </main>
+
+  <footer class="steps" id="steps"></footer>
+</div>
+<script>window.BLOCK = {"no": 4, "name": "瓣膜：让血倒流试试", "from": 6, "to": 6};</script>
+<script src="画面/位置.js"></script>
+<script src="课件数据.js"></script>
+<script src="课件.js?v=20261220"></script>
+</body></html>
