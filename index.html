@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh"><head>
-<!-- 由 scripts/教具生成.py 从上两级的 index.html 生成，别手改，改老页面后重跑 -->
 <base href="k/"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>教具 4 · 瓣膜：让血倒流试试</title>
-<link rel="stylesheet" href="课件.css">
+<link rel="stylesheet" href="课件.css?v=20261223c">
 </head><body>
 <div id="app">
   <header class="top">
@@ -15,7 +14,7 @@
       <span id="record" class="clue">记录 0/5</span>
       <button id="guideBtn">教师指引</button>
       <button id="modeBtn" class="on">上课模式</button>
-      <button id="vertBtn" title="切换竖屏录制模式">竖屏</button>
+      <button id="vertBtn" style="display:none" title="切换竖屏录制模式">竖屏</button>
       <button id="fsBtn">全屏</button>
     </nav>
   </header>
@@ -27,6 +26,7 @@
       <div class="pic" id="pic"></div>
       <div class="todo" id="todo" hidden></div>
       <div class="note" id="note"></div>
+      <div class="focus-tag" id="focus-tag"><i></i><span></span></div>
       <button class="next" id="next"></button>
     </section>
     <aside class="side" id="side">
@@ -38,8 +38,10 @@
 
   <footer class="steps" id="steps"></footer>
 </div>
+<script>window.TRIAL = true;</script>
 <script>window.BLOCK = {"no": 4, "name": "瓣膜：让血倒流试试", "from": 6, "to": 6};</script>
 <script src="画面/位置.js"></script>
-<script src="课件数据.js"></script>
-<script src="课件.js?v=20261220"></script>
+<script src="课件数据.js?v=20261223c"></script>
+<script src="瓣膜互动.js?v=20261223c"></script>
+<script src="课件.js?v=20261223c"></script>
 </body></html>

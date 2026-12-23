@@ -1,11 +1,10 @@
-/* 心脏课件：1920×1080 设计，按窗口等比缩放；浅底大字，投影开灯也看得清 */
-@font-face { font-family: NS; src: url(../NS.woff2) format("woff2"); }
+
+@font-face { font-family: NS; src: url(../NS.woff) format("woff"); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; background: #e9e4dc; overflow: hidden; }
 #app { width: 1920px; height: 1080px; position: absolute; left: 0; top: 0; transform-origin: 0 0;
   background: #f4f1ec; font-family: NS, "PingFang SC", "Microsoft YaHei", sans-serif; color: #1f1b18; }
 button { font: inherit; cursor: pointer; }
-
 .top { position: absolute; left: 48px; right: 48px; top: 30px; height: 72px; display: flex; align-items: center; justify-content: space-between; }
 .title { font-size: 38px; font-weight: 800; letter-spacing: 1px; }
 .title small { display: block; font-size: 20px; font-weight: 500; color: #8a7f76; margin-top: 4px; letter-spacing: 0; }
@@ -17,7 +16,6 @@ button { font: inherit; cursor: pointer; }
 .tools .alarm { background: #b8322a; color: #fff; animation: blink 1s steps(2) infinite; }
 .tools .clue { background: #1f1b18; color: #ffd36b; border-color: #1f1b18; font-weight: 700; }
 @keyframes blink { 50% { opacity: .4; } }
-
 .body { position: absolute; left: 48px; right: 48px; top: 122px; height: 800px; display: flex; gap: 24px; }
 .stage { position: relative; flex: 1; border-radius: 28px; overflow: hidden; border: 1px solid #e6dfd6;
   background: radial-gradient(ellipse at 45% 50%, #fff 0%, #efe9e1 70%); }
@@ -28,7 +26,7 @@ button { font: inherit; cursor: pointer; }
 .pic img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(60,20,10,.22)); }
 .fig { position: relative; height: 100%; aspect-ratio: 0.7; margin: 0 auto; }
 .ov { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.ov line { stroke: #1f1b18; stroke-width: 2; opacity: .55; }
+.ov line { stroke: #1f1b18; stroke-width: 2; opacity: .7; vector-effect: non-scaling-stroke; }
 .flow-bg { fill: none; stroke-width: 22; stroke-linecap: round; opacity: .22; }
 .flow { fill: none; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 26 34; animation: flow linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -120; } }
@@ -39,7 +37,19 @@ button { font: inherit; cursor: pointer; }
 .inset img { height: auto; filter: none; border-radius: 10px; }
 .inset figcaption { font-size: 17px; line-height: 1.4; color: #5a524b; padding: 6px 4px 2px; }
 .pic.dim { opacity: .18; filter: blur(3px); }
-.pic .lab, .exampic .lab { position: absolute; transform: translate(-50%, -50%); font-size: 26px; font-weight: 700; background: #fff; padding: 8px 16px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.1); white-space: nowrap; }
+.pic .lab, .exampic .lab { position: absolute; transform: translate(var(--tx, -50%), -100%) scale(var(--ls, 1)); transform-origin: var(--ox, 50%) 100%; font-size: 26px; font-weight: 800; color: #1f1b18; padding: 0 4px 6px; border-bottom: 2px solid #1f1b18; white-space: nowrap; text-shadow: 0 0 3px #fbf7f1, 0 0 8px #fbf7f1, 0 0 14px #fbf7f1; transition: transform .55s cubic-bezier(.83,0,.17,1); }
+.lab.l { --tx: -100%; --ox: 100%; }
+.lab.r { --tx: 0%; --ox: 0%; }
+.ldot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #b8322a; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); transform: translate(-50%, -50%) scale(var(--ls, 1)); transition: transform .55s cubic-bezier(.83,0,.17,1); pointer-events: none; }
+.pic.focused { animation: hdrift 7s ease-in-out infinite alternate; }
+@keyframes hdrift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-6px, 4px) scale(1.012); } }
+.focus-tag { position: absolute; left: 46px; top: 46%; display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 800; letter-spacing: 3px; color: #1f1b18; opacity: 0; transform: translateX(-10px); transition: opacity .35s, transform .35s; z-index: 4; pointer-events: none; }
+.stage::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 210px; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .45s;
+  background: linear-gradient(to bottom, rgba(244,240,234,.98) 0, rgba(244,240,234,.92) 120px, rgba(244,240,234,0) 210px); }
+.stage.focused::before { opacity: 1; }   
+.pushctl.hi { bottom: 350px; }
+.focus-tag i { width: 40px; height: 3px; background: #b8322a; }
+.focus-tag.on { opacity: 1; transform: none; }
 .bars { position: absolute; right: 40px; bottom: 110px; width: 330px; background: rgba(255,255,255,.92); border-radius: 18px; padding: 18px 22px; z-index: 3; }
 .bars div { font-size: 22px; margin: 6px 0 12px; }
 .bars i { display: block; height: 18px; border-radius: 9px; background: #b8322a; margin-top: 6px; transition: width .8s; }
@@ -48,7 +58,6 @@ button { font: inherit; cursor: pointer; }
 .note { position: absolute; right: 30px; bottom: 24px; font-size: 18px; color: #8a7f76; }
 .next { position: absolute; left: 44px; bottom: 28px; font-size: 26px; font-weight: 700; color: #fff; background: #b8322a; border: 0; padding: 14px 28px; border-radius: 14px; z-index: 4; }
 .next.ghost { background: #fff; color: #1f1b18; border: 2px solid #1f1b18; }
-
 .side { width: 420px; display: flex; flex-direction: column; gap: 20px; }
 .card { background: #fff; border-radius: 24px; padding: 26px 30px; border: 1px solid #e6dfd6; }
 .card .k { font-size: 22px; color: #8a7f76; }
@@ -59,15 +68,12 @@ button { font: inherit; cursor: pointer; }
 .concl small { display: block; font-size: 18px; color: #8a7f76; margin-top: 12px; line-height: 1.4; }
 .guide { font-size: 22px; line-height: 1.6; background: #fffbe8; border-color: #efe3b0; }
 .guide b { display: block; font-size: 18px; color: #8a7f76; margin-bottom: 6px; }
-
 .steps { position: absolute; left: 48px; right: 48px; bottom: 34px; height: 96px; display: flex; gap: 10px; }
 .steps button { flex: 1; border-radius: 16px; background: #fff; border: 1px solid #e6dfd6; font-size: 23px; color: #6b625a; font-weight: 600; }
 .steps button b { color: #b8322a; margin-right: 8px; }
 .steps .cur { background: #1f1b18; color: #fff; border-color: #1f1b18; }
 .steps .cur b { color: #ff8a7a; }
 .steps .done { color: #b3aaa1; }
-
-/* 考题页、自测页 */
 .paper { position: absolute; left: 36px; top: 150px; width: 820px; bottom: 96px; background: #fffdf7; border: 1px solid #e2d8c6; border-radius: 24px; padding: 34px 40px; z-index: 3; }
 .paper .src { font-size: 22px; color: #b8322a; font-weight: 700; }
 .paper .stem { font-size: 36px; line-height: 1.75; font-weight: 600; margin-top: 20px; }
@@ -79,6 +85,7 @@ button { font: inherit; cursor: pointer; }
 .exampic { position: absolute; left: 880px; right: 24px; top: 150px; bottom: 96px; }
 .exampic img { width: 100%; height: 100%; object-fit: contain; }
 .exampic .lab { font-size: 22px; }
+#app.vertical .focus-tag { top: 190px; left: 40px; }
 .quiz { position: absolute; left: 44px; right: 44px; top: 140px; bottom: 110px; align-content: start; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; z-index: 3; }
 .qz { background: #fff; border-radius: 20px; padding: 18px 24px; border: 1px solid #e6dfd6; }
 .qz p { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
@@ -86,8 +93,6 @@ button { font: inherit; cursor: pointer; }
 .qz button.right { background: #2e7d4f; color: #fff; }
 .qz button.wrong { background: #b8322a; color: #fff; }
 .qz .back { font-size: 20px; color: #b8322a; text-decoration: underline; background: none; border: 0; padding: 0; }
-
-/* 第 7 步：推血滴 */
 .drop { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; border: 4px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,.35); cursor: grab; touch-action: none; z-index: 3; }
 .drop:active { cursor: grabbing; }
 .drop::after { content: "拖我"; position: absolute; left: 50%; top: 52px; transform: translateX(-50%); font-size: 18px; font-weight: 700; color: #1f1b18; background: #fff; padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
@@ -101,19 +106,13 @@ button { font: inherit; cursor: pointer; }
 .pushctl { position: absolute; right: 30px; bottom: 60px; display: flex; flex-direction: column; gap: 12px; z-index: 5; }
 .pushctl button { font-size: 24px; font-weight: 700; padding: 12px 22px; border-radius: 14px; border: 2px solid #1f1b18; background: #fff; }
 .pushctl button.on { background: #b8322a; border-color: #b8322a; color: #fff; }
-
-/* 第 1 步：转一圈 */
 .fig.spin { cursor: ew-resize; touch-action: none; }
 .fig.spin img { user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .spintip { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); font-size: 20px; color: #8a7f76; white-space: nowrap; }
-
-/* 第 8 步：心跳快慢滑块 */
 .ratebox { width: 330px; background: #fff; border: 2px solid #1f1b18; border-radius: 16px; padding: 14px 20px; }
 .ratelab { display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; color: #5a524b; }
 .ratelab b { font-size: 24px; color: #1f1b18; }
 .ratebox input { width: 100%; accent-color: #b8322a; height: 34px; }
-
-/* 竖屏录制模式（1080×1920）：问题在上、心脏居中放大占屏六成以上、结论在下，避开右侧与底部安全区 */
 #app.vertical { width: 1080px; height: 1920px; }
 #app.vertical .top { left: 48px; right: 150px; top: 150px; height: auto; flex-direction: column; align-items: flex-start; gap: 10px; }
 #app.vertical .title { font-size: 30px; }
@@ -134,3 +133,88 @@ button { font: inherit; cursor: pointer; }
 #app.vertical .steps { left: 44px; right: 154px; bottom: 168px; height: 74px; flex-wrap: nowrap; overflow: hidden; gap: 6px; }
 #app.vertical .steps button { font-size: 18px; padding: 0 4px; border-radius: 12px; }
 #app.vertical .steps button b { margin-right: 2px; }
+#app.vgon .side { position: relative; }
+#app.vgon .side > .card:not(.guide) { display: none; }
+.vg { display: flex; flex-direction: column; gap: 16px; }
+.vg [hidden], .vgpanel[hidden] { display: none; }
+.vg .card { padding: 20px 24px; }
+.vgguess button { display: block; width: 100%; margin-top: 12px; padding: 14px; font-size: 28px; font-weight: 700; color: #1f1b18; background: #faf7f2; border: 2px solid #e2dbd2; border-radius: 14px; }
+.vgguess button.on { background: #1f1b18; color: #ffd84d; border-color: #1f1b18; }
+.vgguess button:disabled { cursor: default; }
+.vgguess .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vgguess .vs span { font-size: 20px; color: #8a7f76; border: 2px solid #e2dbd2; border-radius: 14px; padding: 12px 14px; }
+.vgguess .vs b { display: block; font-size: 28px; line-height: 1.3; color: #1f1b18; }
+.vgguess .vs .real { background: #fff3c4; border-color: #e0b93a; }
+.vgwhy { font-size: 25px; font-weight: 600; line-height: 1.5; }
+.vg .concl { font-size: 26px; }
+.vgsrc { font-size: 22px; font-weight: 700; padding: 12px; color: #1f1b18; background: #fff; border: 2px solid #e2dbd2; border-radius: 14px; }
+.vgpanel { position: absolute; top: 0; right: 0; bottom: 0; width: 800px; z-index: 20; overflow-y: auto; font-size: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.4); line-height: 1.6; background: #fffdf9; border: 2px solid #d9cbb8; border-radius: 24px; }
+.vgpanel h3 { margin: 16px 0 6px; font-size: 24px; color: #b8322a; }
+.vgpanel ul { padding-left: 26px; }
+.vgpanel a { color: #1c5fb8; font-weight: 700; word-break: break-all; }
+.vgpanel .tail { margin-top: 12px; color: #6f655c; }
+.vgbody { padding: 4px 28px 24px; }
+.vgbar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; background: #fffdf9; border-bottom: 2px solid #e2d8c6; }
+.vgclose { font-size: 20px; font-weight: 700; padding: 8px 18px; color: #ffd84d; background: #1f1b18; border: 0; border-radius: 10px; }
+.vgfig { touch-action: none; user-select: none; -webkit-user-select: none; }
+.vgfig img { pointer-events: none; }
+.vgtags, .vgvalve { position: absolute; inset: 0; pointer-events: none; }
+.vgdrop { z-index: 6; }
+.vgdrop::after { content: none; }
+.vgtip { position: absolute; z-index: 6; transform: translate(-50%, 34px); padding: 6px 16px; font-size: 22px; font-weight: 800; white-space: nowrap; color: #1c1304; background: #ffd84d; border-radius: 999px; cursor: grab; touch-action: none; }
+.vgdot { position: absolute; z-index: 5; display: none; width: 24px; height: 24px; margin: -12px 0 0 -12px; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 3px 8px rgba(0,0,0,.35); pointer-events: none; }
+.stage .stopmark { z-index: 7; }
+#app.vgon #clock, #app.vgon #timer, #app.vgon #record, #app.vgon #modeBtn, #app.vgon .steps { display: none; }
+#app.vgon .body { height: 924px; }
+#app.vgon .stage { background: radial-gradient(ellipse at 45% 50%, #3a2e2a 0%, #1c1513 62%, #100c0b 100%); border-color: #3c302b; }
+#app.vgon .q { color: #fff; }
+#app.vgon .q em { color: #ffd84d; }
+#app.vgon .hint, #app.vgon .note { color: #cfc4b8; }
+#app.vgon .pic img { filter: brightness(1.28) drop-shadow(0 18px 40px rgba(0,0,0,.6)); }
+#app.vgon .ov line { stroke: #fff; }
+#app.vgon .pic .lab { color: #fff; border-bottom-color: #fff; text-shadow: 0 0 3px #000, 0 0 7px #000, 0 0 12px #000; }
+#app.vgon .stage::before { background: linear-gradient(to bottom, rgba(20,15,13,.96) 0, rgba(20,15,13,.88) 120px, rgba(20,15,13,0) 210px); }
+#app.vgon .stopmark { border: 2px solid #ffd84d; }
+#app.vgon .next.ghost { border-color: #ffd84d; }
+.next.busy { opacity: .75; cursor: default; }
+.vgtags { transition: opacity .3s; }
+.pic.focused .vgtags, #app.vgon .focus-tag { opacity: 0; }   
+.vgway { position: absolute; inset: 0; display: none; pointer-events: none; }
+.vglegend { position: absolute; right: 44px; top: 104px; z-index: 3; display: flex; gap: 22px; font-size: 22px; font-weight: 700; color: #f5efe6; }
+.vglegend i { display: inline-block; width: 16px; height: 16px; margin-right: 8px; border-radius: 50%; }
+.vgtrace { padding: 18px 24px; color: #fff; background: #1f1b18; border-radius: 24px; }
+.vgtrace h4 { margin-bottom: 6px; font-size: 22px; color: #ffd84d; }
+.vgtrace div { display: flex; justify-content: space-between; padding: 6px 0; font-size: 26px; }
+.vgtrace b { color: #8f857b; }
+.vgtrace .on b { color: #ffe89e; }
+#app.phone { width: 1080px; }
+#app.phone .top { left: 30px; right: 30px; top: 24px; height: 90px; }
+#app.phone .title { font-size: 34px; }
+#app.phone .title small, #app.phone .tools, #app.phone .steps, #app.phone .hint, #app.phone .note, #app.phone .pushctl { display: none; }
+#app.phone .body, #app.phone.vgon .body { left: 24px; right: 24px; top: 124px; bottom: 24px; height: auto; flex-direction: column; gap: 18px; }
+#app.phone .stage { flex: 0 0 54%; }
+#app.phone .q { left: 32px; right: 32px; top: 24px; font-size: 50px; }
+#app.phone .pic { left: 20px; right: 20px; top: 160px; bottom: 190px; }
+#app.phone .vglegend { left: 32px; right: auto; top: auto; bottom: 138px; font-size: 30px; }
+#app.phone .vgtrace div { font-size: 36px; }
+#app.phone .vgtrace h4 { font-size: 32px; }
+#app.phone .vg.seen .vgtrace { display: none; }
+#app.phone .pic .lab { font-size: 34px; }
+#app.phone .next { left: 24px; right: 24px; bottom: 20px; font-size: 42px; padding: 24px; }
+#app.phone .side { width: 100%; flex: 1; min-height: 0; overflow-y: auto; }
+#app.phone .vg { gap: 14px; }
+#app.phone .vgguess .k { font-size: 32px; }
+#app.phone .vgguess button { font-size: 40px; padding: 18px; }
+#app.phone .vgguess .vs span { font-size: 30px; }
+#app.phone .vgguess .vs b { font-size: 44px; }
+#app.phone .vgwhy, #app.phone .vg .concl { font-size: 36px; }
+#app.phone .vg .concl small { font-size: 30px; }
+#app.phone .vgsrc { font-size: 34px; padding: 18px; }
+#app.phone .vgpanel { position: fixed; inset: 24px; width: auto; font-size: 34px; }
+#app.phone .vgpanel h3 { font-size: 38px; }
+#app.phone .vgpanel ul { padding-left: 42px; }
+#app.phone .vgclose { font-size: 34px; padding: 14px 28px; }
+#app.phone .drop { width: 70px; height: 70px; margin: -35px 0 0 -35px; }
+#app.phone .vgtip { font-size: 34px; transform: translate(-50%, 46px); }
+#app.phone .vgdot { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+#app.phone .stopmark { font-size: 36px; }
